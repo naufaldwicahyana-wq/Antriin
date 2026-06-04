@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Akun Saya - Antriin</title>
+
+<link rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+
+<link rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+ <link rel="icon" type="image/png" href="ChatGPT Image 30 Mei 2026, 12.46.28.png">
+
+<style>
+
+body{
+    background:#f4f7ff;
+    font-family:Arial,sans-serif;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+    position:fixed;
+    top:0;
+    left:0;
+    width:250px;
+    height:100vh;
+    background:white;
+    padding:25px 15px;
+    box-shadow:2px 0 15px rgba(0,0,0,.05);
+    transition:.3s;
+    overflow:hidden;
+}
+
+.sidebar-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:40px;
+}
+
+.logo{
+    font-size:30px;
+    font-weight:bold;
+    color:#2563eb;
+}
+
+.logo i{
+    margin-right:10px;
+}
+
+
+.menu a{
+    display:block;
+    text-decoration:none;
+    color:#333;
+    padding:14px 18px;
+    border-radius:14px;
+    margin-bottom:12px;
+    transition:.3s;
+    font-size:16px;
+}
+
+.menu a:hover,
+.menu .active{
+    background:#2563eb;
+    color:white;
+}
+
+.menu i{
+    margin-right:10px;
+}
+
+/* COLLAPSE */
+
+.sidebar.collapsed{
+    width:80px;
+}
+
+.sidebar.collapsed .logo-text,
+.sidebar.collapsed .menu span{
+    display:none;
+}
+
+.sidebar.collapsed .menu a{
+    text-align:center;
+    padding:14px 0;
+}
+
+.sidebar.collapsed .menu a i{
+    margin-right:0;
+    font-size:22px;
+}
+
+/* MAIN */
+
+.main{
+    margin-left:250px;
+    padding:40px;
+    transition:.3s;
+}
+
+.main.expanded{
+    margin-left:80px;
+}
+
+/* CARD LOGIN */
+
+.login-card{
+    max-width:650px;
+    margin:auto;
+    background:white;
+    border-radius:30px;
+    padding:40px;
+    box-shadow:0 10px 25px rgba(0,0,0,.05);
+}
+
+.login-icon{
+    width:100px;
+    height:100px;
+    background:#eff6ff;
+    border-radius:25px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin:auto;
+    color:#2563eb;
+    font-size:50px;
+}
+
+.login-title{
+    text-align:center;
+    margin-top:20px;
+    margin-bottom:10px;
+    font-weight:bold;
+}
+
+.login-subtitle{
+    text-align:center;
+    color:#666;
+    margin-bottom:30px;
+}
+
+/* LOGIN BUTTON */
+
+.social-btn{
+    width:100%;
+    height:60px;
+    border-radius:15px;
+    border:1px solid #ddd;
+    background:white;
+    margin-bottom:15px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:15px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.social-btn:hover{
+    background:#f8f9fa;
+}
+
+.social-btn img{
+    width:26px;
+    height:26px;
+}
+
+.phone-box{
+    margin-top:20px;
+}
+
+.phone-box .input-group{
+    height:55px;
+}
+
+.phone-box input{
+    height:55px;
+}
+
+.phone-btn{
+    margin-top:15px;
+    border-radius:12px;
+    height:50px;
+}
+
+@media(max-width:768px){
+
+    .sidebar{
+        width:80px;
+    }
+
+    .sidebar .logo-text,
+    .sidebar .menu span{
+        display:none;
+    }
+
+    .main{
+        margin-left:80px;
+        padding:20px;
+    }
+
+}
+
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+
+<div class="sidebar" id="sidebar">
+
+    <div class="sidebar-header">
+
+        <div class="logo">
+            <i class="bi bi-people-fill"></i>
+            <span class="logo-text">Antriin</span>
+        </div>
+
+    </div>
+
+    <div class="menu">
+
+        <a href="Beranda.html">
+            <i class="bi bi-house-fill"></i>
+            <span>Beranda</span>
+        </a>
+
+        <a href="layanan.html">
+            <i class="bi bi-grid-fill"></i>
+            <span>Layanan</span>
+        </a>
+
+        <a href="Pesanan.html">
+            <i class="bi bi-receipt"></i>
+            <span>Pesanan</span>
+        </a>
+
+        <a href="Chat.html">
+            <i class="bi bi-chat-dots-fill"></i>
+            <span>Chat</span>
+        </a>
+
+        <a href="Penilaian.html">
+        <i class="bi bi-star-fill"></i>
+        Penilaian
+      </a>
+
+        <a href="#" class="active">
+            <i class="bi bi-person-fill"></i>
+            <span>Akun Saya</span>
+        </a>
+
+        <a href="#">
+        <i class="bi bi-box-arrow-right"></i>
+        Keluar
+      </a>
+
+    </div>
+
+</div>
+
+<!-- MAIN -->
+
+<div class="main" id="main">
+
+    <div class="login-card">
+
+        <div class="login-icon">
+            <i class="bi bi-person-circle"></i>
+        </div>
+
+        <h2 class="login-title">
+            Masuk ke Akun Antriin
+        </h2>
+
+        <p class="login-subtitle">
+            Login untuk membuat pesanan dan memantau antrean Anda.
+        </p>
+
+        <!-- GOOGLE -->
+
+        <button class="social-btn">
+
+            <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg">
+
+            Masuk dengan Google
+
+        </button>
+
+        <!-- FACEBOOK -->
+
+        <button class="social-btn">
+
+            <img src="https://upload.wikimedia.org/wikipedia/commons/5/51/Facebook_f_logo_%282019%29.svg">
+
+            Masuk dengan Facebook
+
+        </button>
+
+        <div class="text-center my-3">
+            <strong>atau</strong>
+        </div>
+
+        <!-- TELEPON -->
+
+        <div class="phone-box">
+
+            <label>Nomor Telepon</label>
+
+            <div class="input-group">
+
+                <div class="input-group-prepend">
+
+                    <span class="input-group-text">
+                        +62
+                    </span>
+
+                </div>
+
+                <input type="text"
+                class="form-control"
+                placeholder="81234567890">
+
+            </div>
+
+            <button class="btn btn-primary btn-block phone-btn">
+                Kirim Kode OTP
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+</body>
+</html>

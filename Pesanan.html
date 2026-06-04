@@ -1,0 +1,520 @@
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Antriin - Pesanan</title>
+
+<link rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+
+<link rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+<link rel="icon" type="image/png" href="ChatGPT Image 30 Mei 2026, 12.46.28.png">
+
+<style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      background:#f4f7ff;
+      font-family:Arial, sans-serif;
+      overflow-x:hidden;
+    }
+
+    /* SIDEBAR */
+
+    .sidebar{
+    position:fixed;
+    top:0;
+    left:0;
+    width:260px;
+    height:100vh;
+    background:white;
+    padding:25px 15px;
+    box-shadow:2px 0 15px rgba(0,0,0,.05);
+    transition:.3s;
+    overflow:hidden;
+    }
+
+    .logo{
+      font-size:32px;
+      font-weight:bold;
+      color:#2563eb;
+      margin-bottom:50px;
+    }
+
+    .logo i{
+      margin-right:10px;
+    }
+
+    .menu a{
+      display:block;
+      text-decoration:none;
+      color:#333;
+      padding:14px 18px;
+      border-radius:14px;
+      margin-bottom:12px;
+      transition:0.3s;
+      font-size:17px;
+      font-weight:500;
+    }
+
+    .menu a:hover,
+    .menu .active{
+      background:#2563eb;
+      color:white;
+    }
+
+    .menu i{
+      margin-right:10px;
+    }
+
+    /* MAIN */
+
+    .main{
+      margin-left:260px;
+      padding:35px;
+      min-height:100vh;
+    }
+
+    /* TOPBAR */
+
+    .topbar{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    .search-box{
+      flex:1;
+      min-width:300px;
+      background:white;
+      border:none;
+      border-radius:16px;
+      padding:16px 22px;
+      height:60px;
+      font-size:17px;
+      box-shadow:0 5px 15px rgba(0,0,0,0.05);
+      outline:none;
+    }
+
+    .profile{
+      background:white;
+      padding:12px 22px;
+      border-radius:16px;
+      box-shadow:0 5px 15px rgba(0,0,0,0.05);
+      display:flex;
+      align-items:center;
+      gap:10px;
+      height:60px;
+    }
+
+    .profile i{
+      font-size:30px;
+      color:#2563eb;
+    }
+
+    /* HERO */
+
+    .hero{
+      background:linear-gradient(135deg,#2563eb,#60a5fa);
+      border-radius:30px;
+      padding:50px;
+      color:white;
+      margin-top:35px;
+    }
+
+    .hero h1{
+      font-size:56px;
+      font-weight:bold;
+      line-height:1.2;
+    }
+
+    .hero p{
+      font-size:20px;
+      margin-top:18px;
+      line-height:1.8;
+      max-width:700px;
+    }
+
+    .hero .btn{
+      margin-top:25px;
+      border-radius:14px;
+      padding:14px 28px;
+      font-weight:bold;
+      font-size:17px;
+    }
+
+    .hero-icon{
+      font-size:220px;
+      opacity:0.95;
+    }
+
+    /* SECTION */
+
+    .section-title{
+      margin:45px 0 25px;
+      font-weight:bold;
+      color:#1e3a8a;
+      font-size:36px;
+    }
+
+    /* CARD */
+
+    .service-card{
+      background:white;
+      padding:30px;
+      border-radius:24px;
+      text-align:center;
+      box-shadow:0 5px 15px rgba(0,0,0,0.05);
+      transition:0.3s;
+      height:100%;
+    }
+
+    .service-card:hover{
+      transform:translateY(-6px);
+    }
+
+    .service-card i{
+      font-size:65px;
+      color:#2563eb;
+      margin-bottom:18px;
+    }
+
+    .service-card h4{
+      font-size:28px;
+      margin-bottom:10px;
+      font-weight:bold;
+    }
+
+    .service-card p{
+      color:#666;
+      font-size:17px;
+    }
+
+    /* ORDER */
+
+    .order-card{
+      background:white;
+      border-radius:28px;
+      padding:40px;
+      box-shadow:0 5px 15px rgba(0,0,0,0.05);
+    }
+
+    .queue-number{
+      font-size:75px;
+      font-weight:bold;
+      color:#2563eb;
+    }
+
+    .status{
+      display:inline-block;
+      padding:10px 16px;
+      background:#dcfce7;
+      color:#166534;
+      border-radius:12px;
+      margin-top:10px;
+      font-weight:bold;
+    }
+
+    .progress{
+      height:16px;
+      border-radius:20px;
+      margin-top:30px;
+      background:#e5e7eb;
+    }
+
+    .progress-bar{
+      border-radius:20px;
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:992px){
+
+      .sidebar{
+        width:100%;
+        height:auto;
+        position:relative;
+      }
+
+      .main{
+        margin-left:0;
+      }
+
+      .hero{
+        text-align:center;
+      }
+
+      .hero h1{
+        font-size:42px;
+      }
+
+      .hero-icon{
+        font-size:150px;
+        margin-top:30px;
+      }
+
+    }
+
+    @media(max-width:768px){
+
+      .hero{
+        padding:35px;
+      }
+
+      .hero h1{
+        font-size:34px;
+      }
+
+      .hero p{
+        font-size:17px;
+      }
+
+      .section-title{
+        font-size:28px;
+      }
+
+      .service-card h4{
+        font-size:22px;
+      }
+
+      .queue-number{
+        font-size:55px;
+      }
+
+    }
+
+</style>
+</head>
+
+<body>
+
+  <!-- SIDEBAR -->
+
+<div class="sidebar">
+
+<div class="logo">
+<i class="bi bi-people-fill"></i>
+Antriin
+</div>
+
+<div class="menu">
+
+<a href="Beranda.html">
+<i class="bi bi-house-fill"></i>
+Beranda
+</a>
+
+<a href="layanan.html">
+<i class="bi bi-grid-fill"></i>
+Layanan
+</a>
+
+<a href="#" class="active">
+<i class="bi bi-receipt"></i>
+Pesanan
+</a>
+
+<a href="Chat.html">
+<i class="bi bi-chat-dots-fill"></i>
+Chat
+</a>
+
+<a href="Penilaian.html">
+<i class="bi bi-star-fill"></i>
+Penilaian
+</a>
+
+<a href="Akun_Saya.html">
+<i class="bi bi-person-fill"></i>
+Akun Saya
+</a>
+
+<a href="#">
+<i class="bi bi-box-arrow-right"></i>
+Keluar
+</a>
+
+</div>
+</div>
+
+<div class="main">
+
+<div class="topbar">
+
+<input type="text"
+class="search-box"
+placeholder="Cari pesanan...">
+
+<div class="profile">
+<i class="bi bi-person-circle"></i>
+<span>Login</span>
+</div>
+
+</div>
+
+<div class="hero">
+
+<h1>Pesanan Saya</h1>
+
+<p>
+Pantau status antrean, progres layanan,
+dan riwayat pesanan Anda secara real-time.
+</p>
+
+</div>
+
+<h2 class="section-title">
+Statistik Pesanan
+</h2>
+
+<div class="row">
+
+<div class="col-md-4 mb-4">
+<div class="service-card">
+<h5>Pesanan Aktif</h5>
+<h2>1</h2>
+</div>
+</div>
+
+<div class="col-md-4 mb-4">
+<div class="service-card">
+<h5>Pesanan Selesai</h5>
+<h2>2</h2>
+</div>
+</div>
+
+<div class="col-md-4 mb-4">
+<div class="service-card">
+<h5>Dibatalkan</h5>
+<h2>1</h2>
+</div>
+</div>
+
+</div>
+
+<h2 class="section-title">
+Pesanan Aktif
+</h2>
+
+<div class="order-card">
+
+<div class="row">
+
+<div class="col-md-6">
+
+<h4>SAMSAT Surabaya</h4>
+
+<p>Nomor Antrean</p>
+
+<div class="queue-number">
+A-023
+</div>
+
+</div>
+
+<div class="col-md-6 text-md-right">
+
+<h4>Estimasi Selesai</h4>
+
+<h2>45 Menit</h2>
+
+<div class="status">
+Sedang Diproses
+</div>
+
+</div>
+
+</div>
+
+<div class="progress">
+
+<div class="progress-bar bg-primary"
+style="width:65%">
+</div>
+
+</div>
+
+<div class="mt-4">
+
+<button class="btn btn-primary">
+Detail
+</button>
+
+<button class="btn btn-danger">
+Batalkan
+</button>
+
+</div>
+
+</div>
+
+<h2 class="section-title">
+Riwayat Pesanan
+</h2>
+
+<div class="order-card p-0">
+
+<div class="table-responsive">
+
+<table class="table">
+
+<thead>
+
+<tr>
+<th>Layanan</th>
+<th>Nomor</th>
+<th>Tanggal</th>
+<th>Status</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+<td>BPJS</td>
+<td>B-014</td>
+<td>12 Mei 2026</td>
+<td><span class="badge badge-success">Selesai</span></td>
+</tr>
+
+<tr>
+<td>Disdukcapil</td>
+<td>C-002</td>
+<td>10 Mei 2026</td>
+<td><span class="badge badge-success">Selesai</span></td>
+</tr>
+
+<tr>
+<td>Rumah Sakit</td>
+<td>A-031</td>
+<td>8 Mei 2026</td>
+<td><span class="badge badge-danger">Dibatalkan</span></td>
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+
+</body>
+</html>
+```
